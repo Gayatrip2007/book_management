@@ -1,0 +1,28 @@
+
+from django import forms
+from .models import Book
+
+
+class BookForm(forms.ModelForm):
+    class Meta:
+        model = Book
+        fields = ['book_name', 'author', 'publisher', 'year']
+
+        widgets = {
+            'book_name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter book name'
+            }),
+            'author': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter author name'
+            }),
+            'publisher': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter publisher'
+            }),
+            'year': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter publication year'
+            }),
+        }

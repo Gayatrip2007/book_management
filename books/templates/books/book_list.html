@@ -1,0 +1,72 @@
+
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+    <h2>Book List</h2>
+    <a href="{% url 'book_create' %}" class="btn btn-primary">
+        + Add Book
+    </a>
+</div>
+
+<!-- Search Bar -->
+<form method="GET" class="mb-4">
+    <div class="input-group">
+        <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Search by book name, author or publisher..."
+            value="{{ query }}"
+        >
+        <button type="submit" class="btn btn-dark">
+            Search
+        </button>
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+<!-- Book Table -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Publisher</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.book_name }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>{{ book.year }}</td>
+            <td>
+                <a href="{% url 'book_edit' book.id %}"
+                   class="btn btn-warning btn-sm">Edit</a>
+
+                <a href="{% url 'book_delete' book.id %}"
+                   class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">
+                No books found.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Book Management Dashboard</h2>
+
+<div class="row g-4">
+
+    <!-- Total Books -->
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h5>Total Books</h5>
+                <h2>{{ total_books }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Authors -->
+    <div class="col-md-4">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5>Total Authors</h5>
+                <h2>{{ total_authors }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Publishers -->
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark shadow">
+            <div class="card-body">
+                <h5>Total Publishers</h5>
+                <h2>{{ total_publishers }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'book_list' %}" class="btn btn-dark">
+        View All Books
+    </a>
+</div>
+
+{% endblock %}
